@@ -164,8 +164,6 @@ return [
 
         Spatie\Permission\PermissionServiceProvider::class,
 
-        RachidLaasri\LaravelInstaller\Providers\LaravelInstallerServiceProvider::class,
-
         Brian2694\Toastr\ToastrServiceProvider::class,
         /*
          * Package Service Providers...

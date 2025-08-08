@@ -20,13 +20,4 @@ $uri = urldecode(
 
 // require_once __DIR__.'/public/index.php';
 
-if(!file_exists(__DIR__ . "/storage/installed"))
-{
-
-    require_once __DIR__ . '/verification.php';
-    
-}
-else
-{
-    require_once __DIR__ . '/public/index.php';
-}
+require_once __DIR__ . '/public/index.php';

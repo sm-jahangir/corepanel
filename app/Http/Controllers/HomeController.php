@@ -22,20 +22,12 @@ class HomeController extends Controller
 
     public function index()
     {
-        if (!file_exists(storage_path() . "/installed")) {
-            header('location:install');
-            die;
-        } else {
+        $user = User::count();
+        $modual = Modual::count();
+        $role = Role::count();
+        $languages = count(UtilityFacades::languages());
 
-
-
-            $user = User::count();
-            $modual = Modual::count();
-            $role = Role::count();
-            $languages = count(UtilityFacades::languages());
-
-            return view('dashboard.homepage', compact('user', 'modual', 'role', 'languages'));
-        }
+        return view('dashboard.homepage', compact('user', 'modual', 'role', 'languages'));
     }
 
     public function chart(Request $request)
