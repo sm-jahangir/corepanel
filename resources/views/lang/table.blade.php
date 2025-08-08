@@ -2,7 +2,7 @@
 @section('title', __('Language'))
 @section('breadcrumb')
     <ul class="breadcrumb">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('Dashboard') }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('app.dashboard') }}">{{ __('Dashboard') }}</a></li>
         <li class="breadcrumb-item">{{ __('Language') }}
         </li>
     </ul>
@@ -17,7 +17,7 @@
                     <div class="col-md-6 m-auto">
                         <div class="card">
                             <div class="card-header"><h5> {{ __('Manage Languages') }}
-                                <a href="{{ route('create.language') }}" data-url=""
+                                <a href="{{ route('app.create.language') }}" data-url=""
                                     class="btn btn-sm btn-primary float-end"
                                     data-ajax-popup="true" data-title="{{ __('Create New Language') }}">
                                      {{ __('Create') }}

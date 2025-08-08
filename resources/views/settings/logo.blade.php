@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 @section('breadcrumb')
-    <a class="breadcrumb-item" href="{{ route('home') }}">{{ __('Home') }}</a><a class="breadcrumb-item"
-        href="{{ route('settings.index') }}">{{ __('Settings') }}</a><span
+    <a class="breadcrumb-item" href="{{ route('app.dashboard') }}">{{ __('Home') }}</a><a class="breadcrumb-item"
+        href="{{ route('app.settings.index') }}">{{ __('Settings') }}</a><span
         class="breadcrumb-item active">{{ __('Logo Change') }}</span>
 @endsection
 @section('title')
@@ -11,7 +11,7 @@
 $logo = asset(Storage::url('uploads/logo/'));
 @endphp
 @section('content')
-    {{ Form::model(['route' => 'settings.logo', 'method' => 'POST', 'enctype' => 'multipart/form-data']) }}
+    {{ Form::model(['route' => ['app.settings.logo'], 'method' => 'POST', 'enctype' => 'multipart/form-data']) }}
     <div class="col-md-4 m-auto">
         <div class="card">
             <div class="card-header">{{ __('App Settings') }}</div>
@@ -51,7 +51,7 @@ $logo = asset(Storage::url('uploads/logo/'));
                 <div>
                     {{ Form::submit(__('Save Changes'), ['class' => 'btn btn-primary ']) }}
 
-                    <a class="btn btn-secondary" href="{{ route('settings.index') }}"> {{ __('Back') }}</a>
+                    <a class="btn btn-secondary" href="{{ route('app.settings.index') }}"> {{ __('Back') }}</a>
                 </div>
             </div>
         </div>

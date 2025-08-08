@@ -2,7 +2,7 @@
 @section('title', __('Settings'))
 @section('breadcrumb')
     <ul class="breadcrumb">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('Dashboard') }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('app.dashboard') }}">{{ __('Dashboard') }}</a></li>
         <li class="breadcrumb-item">{{ __('Settings') }}
         </li>
     </ul>
@@ -69,7 +69,7 @@
                 <div class="col-xl-9">
                     {{--  --}}
                     <div id="useradd-1" class="card">
-                        {{ Form::open(['route' => ['settings.logo'], 'method' => 'POST', 'enctype' => 'multipart/form-data']) }}
+                        {{ Form::open(['route' => ['app.settings.logo'], 'method' => 'POST', 'enctype' => 'multipart/form-data']) }}
                         <div class="card-header">
                             <h5> {{ __('App Settings') }}</h5>
                         </div>
@@ -127,7 +127,7 @@
                             <span class="float-end">
                                 <button class="btn btn-primary" type="submit"
                                     id="save-btn">{{ __('Save Changes') }}</button>
-                                <a href="{{ route('settings.index') }}"
+                                <a href="{{ route('app.settings.index') }}"
                                     class="btn btn-secondary me-1">{{ __('Cancel') }}</a>
                             </span>
                         </div>
@@ -135,7 +135,7 @@
                     </div>
                     {{--  --}}
                     <div id="useradd-2" class="card">
-                        {{ Form::open(['route' => 'settings.datetime', 'method' => 'post']) }}
+                        {{ Form::open(['route' => ['app.settings.datetime'], 'method' => 'post']) }}
 
                         <div class="card-header">
                             <h5> {{ __('General Setting') }}</h5>
@@ -277,7 +277,7 @@
                             <span class="float-end">
                                 <button class="btn btn-primary" type="submit"
                                     id="save-btn">{{ __('Save Changes') }}</button>
-                                <a href="{{ route('settings.index') }}"
+                                <a href="{{ route('app.settings.index') }}"
                                     class="btn btn-secondary me-1">{{ __('Cancel') }}</a>
                             </span>
                         </div>
@@ -289,7 +289,7 @@
                         <div class="card-header">
                             <h5> {{ __('Email Settings') }}</h5>
                         </div>
-                        {{ Form::open(['route' => 'settings.emails', 'method' => 'post']) }}
+                        {{ Form::open(['route' => ['app.settings.emails'], 'method' => 'post']) }}
                         <div class="card-body">
                             <div class=" row mt-3 container-fluid">
                                 <div class="col-sm-12">
@@ -351,7 +351,7 @@
                                 <a class="btn btn-info d-inline send_mail float-end m-auto me-1 fs-6" href="javascript:void(0);"
                                     id="test-mail" data-action="test-mail">
                                     {{ __('Send Test Mail') }}</a>
-                                <a href="{{ route('settings.index') }}"
+                                <a href="{{ route('app.settings.index') }}"
                                     class="btn btn-secondary float-end me-1">{{ __('Cancel') }}</a>
                             </span>
                         </div>

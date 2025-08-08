@@ -153,7 +153,7 @@
         function getChartData(type) {
 
             $.ajax({
-                url: "{{ route('get.chart.data') }}",
+                url: "{{ route('app.get.chart.data') }}",
                 type: 'POST',
                 data: {
                     type: type,

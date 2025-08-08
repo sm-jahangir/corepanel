@@ -2,8 +2,8 @@
 @section('title', __('Show Permissions '))
 @section('breadcrumb')
     <ul class="breadcrumb">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('Dashboard') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('roles.index') }}">{{ __('Roles') }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('app.dashboard') }}">{{ __('Dashboard') }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('app.roles.index') }}">{{ __('Roles') }}</a></li>
         <li class="breadcrumb-item">{{ __('Show') }}
         </li>
     </ul>
@@ -100,7 +100,7 @@
                     </div>
                     <div class="card-footer">
                         <div class="float-end">
-                            <a class="btn btn-secondary mb-3" href="{{ route('roles.index') }}"> {{ __('Back') }}</a>
+                            <a class="btn btn-secondary mb-3" href="{{ route('app.roles.index') }}"> {{ __('Back') }}</a>
                             {{ Form::submit(__('Update Permission'), ['class' => 'btn btn-primary mb-3']) }}
                         </div>
                     </div>

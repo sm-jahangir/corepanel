@@ -13,7 +13,7 @@
                                 <li class="breadcrumb-item"><a href="{{ url('/') }}"><i class="fas fa-home"></i></a>
                                 </li>
                                 <li class="breadcrumb-item"><a
-                                        href="{{ route('roles.index') }}">{{ __('app.role') }}</a>
+                                        href="{{ route('app.roles.index') }}">{{ __('app.role') }}</a>
                                 </li>
                                 <li class="breadcrumb-item active" aria-current="page">{{ __('app.show') }}</li>
                             </ol>
@@ -26,7 +26,7 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-md-12 mx-auto">
-                <form class="form-horizontal" method="POST" action="{{ route('roles_permit', $role->id) }}">
+                <form class="form-horizontal" method="POST" action="{{ route('app.roles_permit', $role->id) }}">
                     @csrf
                     <div class="row">
                         <div class="col-xl-12 order-xl-1">

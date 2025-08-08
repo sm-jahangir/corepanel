@@ -2,8 +2,8 @@
 @section('title', __('Create User'))
 @section('breadcrumb')
     <ul class="breadcrumb">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('Dashboard') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('users.index') }}">{{ __('Users') }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('app.dashboard') }}">{{ __('Dashboard') }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('app.users.index') }}">{{ __('Users') }}</a></li>
         <li class="breadcrumb-item">{{ __('Create User') }}</li>
     </ul>
 @endsection
@@ -19,7 +19,7 @@
                             <div class="card-header">
                                 <h5> {{ __('Create User') }}</h5>
                             </div>
-                            {!! Form::open(['route' => 'users.store', 'method' => 'POST']) !!}
+                            {!! Form::open(['route' => 'app.users.store', 'method' => 'POST']) !!}
                             <div class="card-body">
                                 <div class="form-group">
                                     {{ Form::label('name', __('Name'),['class' => 'col-form-label']) }}
@@ -44,7 +44,7 @@
                             </div>
                             <div class="card-footer">
                                 <div class="float-end">
-                                    <a href="{{ route('users.index') }}" class="btn btn-secondary mb-3">{{ __('Cancel') }}</a>
+                                    <a href="{{ route('app.users.index') }}" class="btn btn-secondary mb-3">{{ __('Cancel') }}</a>
                                     <button type="submit" class="btn btn-primary mb-3">{{ __('Save') }}</button>
                                 </div>
                             </div>

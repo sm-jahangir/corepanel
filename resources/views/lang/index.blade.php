@@ -2,15 +2,15 @@
 @section('title', __('Manage Language'))
 @section('breadcrumb')
     <ul class="breadcrumb">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('Dashboard') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('index') }}">{{ __('Languages') }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('app.dashboard') }}">{{ __('Dashboard') }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('app.language.index') }}">{{ __('Languages') }}</a></li>
         <li class="breadcrumb-item">{{ __('Edit Language') }}
         </li>
     </ul>
 @endsection
 @section('action')
     <div class="row ">
-        <a class="btn btn-secondary btn-back" href="{{ route('index') }}"> {{ __('Back') }}</a>
+        <a class="btn btn-secondary btn-back" href="{{ route('app.language.index') }}"> {{ __('Back') }}</a>
     </div>
 @endsection
 
@@ -25,7 +25,7 @@
                             <div class="card-header">
                                 <h5> {{ __('Edit Language') }}</h5>
                             </div>
-                            {!! Form::open(['route' => 'store.language', 'method' => 'POST']) !!}
+                            {!! Form::open(['route' => ['app.store.language'], 'method' => 'POST']) !!}
                             <div class="card-body">
 
                                 <ul class="nav nav-tabs mb-5" id="myTab" role="tablist">
@@ -40,7 +40,7 @@
                                 </ul>
                                 <div class="tab-content" id="myTabContent">
                                     <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
-                                        {!! Form::open(['route' => ['store.language.data', $currantLang], 'method' => 'POST']) !!}
+                                        {!! Form::open(['route' => ['app.store.language.data', $currantLang], 'method' => 'POST']) !!}
 
                                         <div class="row">
                                             @foreach ($arrLabel as $label => $value)
@@ -57,14 +57,14 @@
                                             <hr/>
                                             <div class="col-lg-12 float-end">
                                                 {{ Form::submit(__('Save Changes'), ['class' => 'btn btn-primary float-end']) }}
-                                                <a href="{{ route('index') }}" class="btn btn-secondary float-end me-2">{{ __('Cancel') }}</a>
+                                                <a href="{{ route('app.language.index') }}" class="btn btn-secondary float-end me-2">{{ __('Cancel') }}</a>
                                             </div>
                                         </div>
                                         {{ Form::close() }}
 
                                     </div>
                                     <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
-                                        {!! Form::open(['route' => ['store.language.data', $currantLang], 'method' => 'POST']) !!}
+                                        {!! Form::open(['route' => ['app.store.language.data', $currantLang], 'method' => 'POST']) !!}
                                         <div class="row">
                                             @foreach ($arrMessage as $fileName => $fileValue)
                                                 <div class="col-lg-12">
@@ -143,7 +143,7 @@
                                         <hr/>
                                         <div class="col-lg-12 float-end">
                                             {{ Form::submit(__('Save Changes'), ['class' => 'btn btn-primary float-end mb-3']) }}
-                                            <a href="{{ route('index') }}" class="btn btn-secondary float-end me-2 mb-3">{{ __('Cancel') }}</a>
+                                            <a href="{{ route('app.language.index') }}" class="btn btn-secondary float-end me-2 mb-3">{{ __('Cancel') }}</a>
 
                                         </div>
                                         {{ Form::close() }}
@@ -153,7 +153,7 @@
                             </div>
                             {{--  <div class="card-footer">
                                 <div class="float-end">
-                                    <a href="{{ route('roles.index') }}" class="btn btn-secondary mb-3">{{ __('Cancel') }}</a>
+                                    <a href="{{ route('app.language.index') }}" class="btn btn-secondary mb-3">{{ __('Cancel') }}</a>
                                     <button type="submit" class="btn btn-primary mb-3">{{ __('Save') }}</button>
                                 </div>
                             </div>

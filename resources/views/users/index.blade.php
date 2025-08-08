@@ -2,7 +2,7 @@
 @section('title', __('Users'))
 @section('breadcrumb')
     <ul class="breadcrumb">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('Dashboard') }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('app.dashboard') }}">{{ __('Dashboard') }}</a></li>
         <li class="breadcrumb-item">{{ __('Users') }}
         </li>
     </ul>

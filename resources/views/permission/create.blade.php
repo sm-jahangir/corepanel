@@ -2,8 +2,8 @@
 @section('title', __('Create Permissions '))
 @section('breadcrumb')
     <ul class="breadcrumb">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('Dashboard') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('permission.index') }}">{{ __('Permission') }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('app.dashboard') }}">{{ __('Dashboard') }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('app.permission.index') }}">{{ __('Permission') }}</a></li>
         <li class="breadcrumb-item">{{ __('Permissions') }}
         </li>
     </ul>
@@ -21,7 +21,7 @@
                     <div class="card-header">
                         <h5> {{ __('Create Permission') }}</h5>
                     </div>
-                    {{ Form::open(['url' => 'permission', 'method' => 'post']) }}
+                    {{ Form::open(['url' => 'app/permission', 'method' => 'post']) }}
                     <div class="card-body">
                         <div class="form-group">
                             {{ Form::label('name', __('Name'), ['class' => 'form-label']) }}
@@ -56,7 +56,7 @@
 
                     <div class="card-footer">
                         <div class="float-end">
-                            <a href="{{ route('permission.index') }}"
+                            <a href="{{ route('app.permission.index') }}"
                                 class="btn btn-secondary mb-3">{{ __('Cancel') }}</a>
                             <button type="submit" class="btn btn-primary mb-3">{{ __('Save') }}</button>
                         </div>
@@ -109,7 +109,7 @@
                     @enderror
                 </div>
                 {{Form::submit( __('Submit'),['class' => 'btn btn-primary'])}}
-                <a class="btn btn-secondary" href="{{ route('permission.index') }}"> {{ __('Back') }}</a>
+                <a class="btn btn-secondary" href="{{ route('app.permission.index') }}"> {{ __('Back') }}</a>
             </div>
             <div>
             </div>

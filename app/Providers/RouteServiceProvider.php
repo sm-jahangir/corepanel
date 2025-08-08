@@ -38,20 +38,24 @@ class RouteServiceProvider extends ServiceProvider
         $this->configureRateLimiting();
 
         $this->routes(function () {
+            // API Routes
             Route::prefix('api')
                 ->middleware('api')
+                ->as('api.')
                 ->namespace($this->namespace)
                 ->group(base_path('routes/api.php'));
 
+            // Public Web Routes (Auth, Landing, etc.)
             Route::middleware('web')
                 ->namespace($this->namespace)
                 ->group(base_path('routes/web.php'));
 
-            Route::prefix('api')
-                ->middleware('api')
-                ->as('api.')
-                ->namespace($this->app->getNamespace() . 'Http\Controllers\API')
-                ->group(base_path('routes/api.php'));
+            // Backend/Admin Routes (Protected)
+            Route::middleware(['web', 'auth', 'XSS', '2fa'])
+                ->prefix('app')
+                ->name('app.')
+                ->namespace($this->namespace)
+                ->group(base_path('routes/backend.php'));
         });
     }
 

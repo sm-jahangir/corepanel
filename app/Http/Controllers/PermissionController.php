@@ -51,7 +51,7 @@ class PermissionController extends Controller
             }
         }
 
-        return redirect()->route('permission.index')->with(
+        return redirect()->route('app.permission.index')->with(
             'message',
             'Permission ' . $permission->name . ' added!'
         );
@@ -80,7 +80,7 @@ class PermissionController extends Controller
         $input = $request->all();
         $permission->fill($input)->save();
 
-        return redirect()->route('permission.index')->with(
+        return redirect()->route('app.permission.index')->with(
             'success',
             'Permission ' . $permission->name . ' updated!'
         );
@@ -90,6 +90,6 @@ class PermissionController extends Controller
     {
         // return redirect()->back()->with('warning', __('This Action Is Not Allowed Because Of Demo Mode.'));
         $permission = Permission::where('id', $id)->firstorfail()->delete();
-        return redirect()->route('permission.index')->with('success', __('Permission deleted successfully.'));
+        return redirect()->route('app.permission.index')->with('success', __('Permission deleted successfully.'));
     }
 }

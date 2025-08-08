@@ -10,7 +10,7 @@
                 <h2> {{ __('Show Module') }}</h2>
             </div>
             <div class="pull-right">
-                <a class="btn btn-primary" href="{{ route('modules.index') }}"> {{ __('Back') }}</a>
+                <a class="btn btn-primary" href="{{ route('app.modules.index') }}"> {{ __('Back') }}</a>
             </div>
         </div>
     </div>

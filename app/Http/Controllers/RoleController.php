@@ -55,7 +55,7 @@ class RoleController extends Controller
         $role = Role::create(['name' => $request->input('name')]);
 
 
-        return redirect()->route('roles.index')
+        return redirect()->route('app.roles.index')
             ->with('message', __('Role Added successfully.'));
     }
 
@@ -108,7 +108,7 @@ class RoleController extends Controller
 
         $role->syncPermissions($request->input('permission'));
 
-        return redirect()->route('roles.index')
+        return redirect()->route('app.roles.index')
             ->with('success', __('Role updated successfully'));
     }
 
@@ -125,7 +125,7 @@ class RoleController extends Controller
             } else {
 
                 $role->delete();
-                return redirect()->route('users.index')->with('success', __('Role delete successfully.'));
+                return redirect()->route('app.users.index')->with('success', __('Role delete successfully.'));
             }
         }
     }
@@ -138,6 +138,6 @@ class RoleController extends Controller
         $permissions = $role->permissions()->get();
         $role->revokePermissionTo($permissions);
         $role->givePermissionTo($request->permissions);
-        return redirect()->route('roles.index')->with('success', __('Permissions assigned to Role successfully'));
+        return redirect()->route('app.roles.index')->with('success', __('Permissions assigned to Role successfully'));
     }
 }

@@ -97,7 +97,7 @@ class LanguageController extends Controller
                 }
             }
 
-            return redirect()->route('manage.language', [$currantLang])->with('success', __('Language save successfully.'));
+            return redirect()->route('app.manage.language', [$currantLang])->with('success', __('Language save successfully.'));
         } else {
             return redirect()->back();
         }

@@ -3,8 +3,8 @@
 @section('title', __('Create Language'))
 @section('breadcrumb')
     <ul class="breadcrumb">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('Dashboard') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('index') }}">{{ __('Languages') }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('app.dashboard') }}">{{ __('Dashboard') }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('app.language.index') }}">{{ __('Languages') }}</a></li>
         <li class="breadcrumb-item">{{ __('Create Language') }}
         </li>
     </ul>
@@ -20,7 +20,7 @@
                             <div class="card-header">
                                 <h5> {{ __('Create Language Code') }}</h5>
                             </div>
-                            {!! Form::open(['route' => 'store.language', 'method' => 'POST']) !!}
+                            {!! Form::open(['route' => 'app.store.language', 'method' => 'POST']) !!}
                             <div class="card-body">
                                 <div class="form-group">
                                     {{ Form::label('code', __('Language Code'), ['class' => 'form-label']) }}
@@ -34,7 +34,7 @@
                             </div>
                             <div class="card-footer">
                                 <div class="float-end">
-                                    <a href="{{ route('roles.index') }}" class="btn btn-secondary mb-3">{{ __('Cancel') }}</a>
+                                    <a href="{{ route('app.roles.index') }}" class="btn btn-secondary mb-3">{{ __('Cancel') }}</a>
                                     <button type="submit" class="btn btn-primary mb-3">{{ __('Save') }}</button>
                                 </div>
                             </div>

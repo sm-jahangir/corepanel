@@ -2,7 +2,7 @@
 @section('title', __('Profile'))
 @section('breadcrumb')
     <ul class="breadcrumb">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('Dashboard') }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('app.dashboard') }}">{{ __('Dashboard') }}</a></li>
         <li class="breadcrumb-item">{{ __('Profile') }}
         </li>
     </ul>
@@ -73,7 +73,7 @@ $setting = UtilityFacades::settings();
                             <h5>Basic info</h5>
                             <small class="text-muted">{{ __('Mandatory informations') }}</small>
                         </div>
-                        {{ Form::model($userDetail, ['route' => ['update.profile'], 'method' => 'POST', 'enctype' => 'multipart/form-data']) }}
+                        {{ Form::model($userDetail, ['route' => ['app.update.profile'], 'method' => 'POST', 'enctype' => 'multipart/form-data']) }}
                         <div class="card-body">
                             <div class=" row mt-3 container-fluid">
                                 <div class="col-sm-6">
@@ -180,7 +180,7 @@ $setting = UtilityFacades::settings();
                                     <a href="#" class="btn btn-danger delete-action d-flex"
                                         data-form-id="delete-form-{{ $user->id }}">
                                         {{ __('Delete Account') }}<i class="ti ti-chevron-right ms-1 ms-sm-2"></i></a>
-                                    {!! Form::open(['method' => 'DELETE', 'route' => ['users.destroy', $user->id], 'id' => 'delete-form-' . $user->id]) !!}
+                                    {!! Form::open(['method' => 'DELETE', 'route' => ['app.users.destroy', $user->id], 'id' => 'delete-form-' . $user->id]) !!}
                                     {!! Form::close() !!} --}}
                                 </div>
                             </div>

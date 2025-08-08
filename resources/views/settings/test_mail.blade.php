@@ -24,7 +24,7 @@
 @section('breadcrumb')
     <a class="breadcrumb-item" href="{{ route('home') }}">{{ __('Home') }}</a><a class="breadcrumb-item"
     href="{{ route('settings.index') }}">{{ __('Settings') }}</a><a class="breadcrumb-item"
-    href="{{ route('settings.getmail') }}">{{ __('Email Setting') }}</a><span
+    href="{{ route('app.settings.email.index') }}">{{ __('Email Setting') }}</a><span
         class="breadcrumb-item active">{{ __('Test Send Mail') }}</span>
 @endsection
 @section('content')
@@ -47,7 +47,7 @@
 
                 <div>
                     {{ Form::submit(__('Submit'), ['class' => 'btn btn-primary']) }}
-                    <a class="btn btn-secondary" href="{{ route('settings.getmail') }}"> {{ __('Back') }}</a>
+                    <a class="btn btn-secondary" href="{{ route('app.settings.email.index') }}"> {{ __('Back') }}</a>
                 </div>
                 {{ Form::close() }}
             </div>

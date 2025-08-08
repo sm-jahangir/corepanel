@@ -26,7 +26,7 @@ $profile = asset(Storage::url('uploads/avatar/'));
                 <div class="dropdown-menu dash-h-dropdown dropdown-menu-end">
                     @foreach ($languages as $language)
                     <a class="dropdown-item @if ($language == $currantLang) text-danger @endif"
-                        href="{{ route('change.language', $language) }}">{{ Str::upper($language) }}</a>
+                        href="{{ route('app.change.language', $language) }}">{{ Str::upper($language) }}</a>
                     @endforeach
                 </div>
             </li>
@@ -43,11 +43,11 @@ $profile = asset(Storage::url('uploads/avatar/'));
                     </span>
                 </a>
                 <div class="dropdown-menu dash-h-dropdown dropdown-menu-end">
-                    <a href="{{ route('profile') }}" class="dropdown-item">
+                    <a href="{{ route('app.profile') }}" class="dropdown-item">
                         <i class="ti ti-user"></i> <span>{{ __('Profile') }}</span>
                     </a>
                     @role('admin')
-                    <a class="dropdown-item" href="{{ route('settings.index') }}">
+                    <a class="dropdown-item" href="{{ route('app.settings.index') }}">
                         <i class="ti ti-settings"></i>
                             <span>{{ __('Settings') }}</span>
                     </a>

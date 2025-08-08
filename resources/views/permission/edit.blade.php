@@ -2,8 +2,8 @@
 @section('title', __('Edit Permissions '))
 @section('breadcrumb')
     <ul class="breadcrumb">
-        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('Dashboard') }}</a></li>
-        <li class="breadcrumb-item"><a href="{{ route('permission.index') }}">{{ __('Permission') }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('app.dashboard') }}">{{ __('Dashboard') }}</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('app.permission.index') }}">{{ __('Permission') }}</a></li>
         <li class="breadcrumb-item">{{ __('Edit') }}
         </li>
     </ul>
@@ -20,7 +20,7 @@
                     <div class="card-header">
                         <h5> {{ __('Edit Permission') }}</h5>
                     </div>
-                    {{ Form::model($permission, ['route' => ['permission.update', $permission->id], 'method' => 'PUT']) }}
+                    {{ Form::model($permission, ['route' => ['app.permission.update', $permission->id], 'method' => 'PUT']) }}
 
                     <div class="card-body">
                         <div class="form-group">
@@ -35,7 +35,7 @@
                     </div>
                     <div class="card-footer">
                         <div class="float-end">
-                            <a href="{{ route('permission.index') }}" class="btn btn-secondary mb-3">{{ __('Cancel') }}</a>
+                            <a href="{{ route('app.permission.index') }}" class="btn btn-secondary mb-3">{{ __('Cancel') }}</a>
                             <button type="submit" class="btn btn-primary mb-3">{{ __('Update') }}</button>
                         </div>
                     </div>

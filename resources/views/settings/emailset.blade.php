@@ -58,7 +58,7 @@
                 <div>
 
                     {{ Form::submit(__('Save Changes'), ['class' => 'btn btn-primary ']) }}
-                    <a class="btn  btn-info" href="{{route('test.mail' )}}"> {{ __('Send Test Mail') }}</a>
+                    <a class="btn  btn-info" href="{{route('app.settings.test-mail.index' )}}"> {{ __('Send Test Mail') }}</a>
 
                     <a class="btn btn-secondary" href="{{ route('settings.index') }}"> {{ __('Back') }}</a>
                 </div>
