@@ -66,7 +66,7 @@ class UserController extends Controller
 
         $user->assignRole($role_r);
 
-        return redirect()->route('users.index')
+        return redirect()->route('app.users.index')
             ->with('success', __('User created successfully'));
     }
 
@@ -117,7 +117,7 @@ class UserController extends Controller
 
         $user->assignRole($request->input('roles'));
 
-        return redirect()->route('users.index')
+        return redirect()->route('app.users.index')
             ->with('message', __('User updated successfully'));
     }
 
@@ -135,7 +135,7 @@ class UserController extends Controller
         }else{
 
             DB::table("users")->delete($id);
-            return redirect()->route('users.index')->with('success', __('User delete successfully.'));
+            return redirect()->route('app.users.index')->with('success', __('User delete successfully.'));
 
         }
         }

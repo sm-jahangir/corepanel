@@ -25,9 +25,7 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('/dashboard', [HomeController::class, 'index'])->name('dashboard');
-
 Route::post('/chart', [HomeController::class, 'chart'])->name('get.chart.data');
-
 Route::get('notification', [HomeController::class, 'notification']);
 
 Route::resource('roles', RoleController::class);
@@ -35,38 +33,23 @@ Route::resource('users', UserController::class);
 Route::resource('permission', PermissionController::class);
 Route::resource('modules', ModualController::class);
 
-
-
 Route::delete('/user/{id}', [UserController::class, 'destroy'])->name('users.destroy');
-
 Route::post('/role/{id}', [RoleController::class, 'assignPermission'])->name('roles_permit');
-
-
-
 Route::get('profile', [UserController::class, 'profile'])->name('profile');
-
 Route::post('edit-profile', [UserController::class, 'editprofile'])->name('update.profile');
-
-
-
-
-
 
 
 Route::get('setting/email-setting', [SettingController::class, 'getmail'])->name('settings.getmail');
 Route::post('setting/email-settings_store', [SettingController::class, 'saveEmailSettings'])->name('settings.emails');
-
 Route::get('setting/datetime', [SettingController::class, 'getdate'])->name('datetime');
 Route::post('setting/datetime-settings_store', [SettingController::class, 'saveSystemSettings'])->name('settings.datetime');
-
 Route::get('setting/logo', [SettingController::class, 'getlogo'])->name('getlogo');
 Route::post('setting/logo_store', [SettingController::class, 'store'])->name('settings.logo');
 Route::resource('settings', SettingController::class);
 
+
 Route::get('test-mail', [SettingController::class, 'testMail'])->name('test.mail');
 Route::post('test-mail', [SettingController::class, 'testSendMail'])->name('test.send.mail');
-
-
 
 
 Route::get('language/change-language/{lang}', [LanguageController::class, 'changeLanquage'])->name('change.language');
@@ -76,12 +59,6 @@ Route::get('language/create-language', [LanguageController::class, 'createLangua
 Route::post('language/store-language', [LanguageController::class, 'storeLanguage'])->name('store.language');
 Route::delete('language/lang/{lang}', [LanguageController::class, 'destroyLang'])->name('language.destroy');
 Route::get('language', [LanguageController::class, 'index'])->name('language.index');
-
-
-
-
-
-
 
 
 Route::group(['prefix' => '2fa'], function () {
