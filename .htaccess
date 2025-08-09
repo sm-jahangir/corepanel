@@ -18,10 +18,10 @@
     RewriteCond %{REQUEST_URI} !(\.css|\.js|\.png|\.jpg|\.jpeg|\.gif|robots\.txt|\.ico|\.woff|\.woff2|.ttf|\.svg|\.json)$ [NC]
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteRule ^ index.php [L]
+    RewriteRule ^ server.php [L]
 
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_URI} !^/public/
-    RewriteRule ^(css|assets|landing|storage|vendor|icons|fonts|installer|js)/(.*)$ public/$1/$2 [L,NC]
+    RewriteRule ^(css|assets|landing|storage|vendor|icons|fonts|js)/(.*)$ public/$1/$2 [L,NC]
 </IfModule>

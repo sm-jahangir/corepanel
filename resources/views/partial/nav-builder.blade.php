@@ -94,14 +94,7 @@ $settings = Utility::settings();
                         </a>
                     </li>
                 @endcan
-                @role('admin')
-                    <li class="dash-item dash-hasmenu {{ request()->is('home*') ? 'active' : '' }}">
-                        <a class="dash-link" href="{{ route('io_generator_builder') }}">
-                            <span class="dash-micon"><i class="ti ti-3d-cube-sphere"></i></span>
-                            <span class="dash-mtext custom-weight">{{ __('Crud') }}</span>
-                        </a>
-                    </li>
-                @endrole
+                
                 @include('layouts.menu')
             </ul>
 
