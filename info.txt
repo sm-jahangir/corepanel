@@ -1,0 +1,3 @@
+
+zip -r corepanel.zip corepanel -x "corepanel/.git/*"
+zip -r ../corepanel.zip . -x ".git/*"
