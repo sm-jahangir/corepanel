@@ -24,7 +24,7 @@ class UserController extends Controller
     {
         if (Auth::user()->can('manage-user')) {
 
-        return $table->render('users.index');
+        return $table->render('backend.users.index');
     } else {
         return redirect()->back()->with('error', 'Permission denied.');
     }
@@ -36,7 +36,7 @@ class UserController extends Controller
         if (Auth::user()->can('create-user')) {
 
         $roles = Role::pluck('name', 'name')->all();
-        return view('users.create', compact('roles'));
+        return view('backend.users.create', compact('roles'));
     } else {
         return redirect()->back()->with('error', 'Permission denied.');
     }
@@ -77,7 +77,7 @@ class UserController extends Controller
         if (Auth::user()->can('show-user')) {
 
         $user = User::find($id);
-        return view('users.show', compact('user'));
+        return view('backend.users.show', compact('user'));
     } else {
         return redirect()->back()->with('error', 'Permission denied.');
     }
@@ -93,7 +93,7 @@ class UserController extends Controller
         $roles = Role::pluck('name', 'name')->all();
         $userRole = $user->roles->pluck('name', 'name')->all();
 
-        return view('users.edit', compact('user', 'roles', 'userRole'));
+        return view('backend.users.edit', compact('user', 'roles', 'userRole'));
     } else {
         return redirect()->back()->with('error', 'Permission denied.');
     }
@@ -176,11 +176,11 @@ class UserController extends Controller
             // //
              //$data = '123';
             // //
-            return view('users.profile', compact('data', 'userDetail'));
+            return view('backend.users.profile', compact('data', 'userDetail'));
         } else {
             $userDetail = Auth::user();
 
-            return view('users.profile', compact('userDetail'));
+            return view('backend.users.profile', compact('userDetail'));
         }
     }
 

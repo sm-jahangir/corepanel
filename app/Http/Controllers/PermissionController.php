@@ -14,14 +14,14 @@ class PermissionController extends Controller
     public function index(PermissionsDataTable $table)
     {
 
-        return $table->render('permission.index');
+        return $table->render('backend.permission.index');
     }
 
     public function create()
     {
         $roles = Role::get();
 
-        return view('permission.create')->with('roles', $roles);
+        return view('backend.permission.create')->with('roles', $roles);
     }
 
     public function store(Request $request)
@@ -64,7 +64,7 @@ class PermissionController extends Controller
         $roles = Role::find($permission);
 
 
-        return view('permission.edit', compact('roles', 'permission'));
+        return view('backend.permission.edit', compact('roles', 'permission'));
     }
 
     public function update(Request $request, Permission $permission)

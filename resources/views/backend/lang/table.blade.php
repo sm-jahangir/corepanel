@@ -44,7 +44,7 @@
                                                     {{ Str::upper($lang) }}
                                                 </td>
                                                 <td class="w-100">
-                                                    @include('lang.action')
+                                                    @include('backend.lang.action')
                                                 </td>
                                             </tr>
 

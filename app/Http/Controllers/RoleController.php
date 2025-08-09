@@ -26,7 +26,7 @@ class RoleController extends Controller
     public function index(RolesDataTable $dataTable)
     {
         if (Auth::user()->can('manage-role')) {
-            return $dataTable->render('roles.index');
+            return $dataTable->render('backend.roles.index');
         } else {
             return redirect()->back()->with('error', 'Permission denied.');
         }
@@ -38,7 +38,7 @@ class RoleController extends Controller
         if (Auth::user()->can('create-role')) {
 
             $permission = Permission::get();
-            return view('roles.create', compact('permission'));
+            return view('backend.roles.create', compact('permission'));
         } else {
             return redirect()->back()->with('error', 'Permission denied.');
         }
@@ -69,7 +69,7 @@ class RoleController extends Controller
             $permissions = $role->permissions->pluck('name', 'id')->toArray();
             $allpermissions = Permission::all()->pluck('name', 'id')->toArray();
             $allmodules = Modual::all()->pluck('name', 'id')->toArray();
-            return view('roles.show')
+            return view('backend.roles.show')
                 ->with('role', $role)
                 ->with('permissions', $permissions)
                 ->with('allpermissions', $allpermissions)
@@ -89,7 +89,7 @@ class RoleController extends Controller
             $rolePermissions = DB::table("role_has_permissions")->where("role_has_permissions.role_id", $id)
                 ->pluck('role_has_permissions.permission_id', 'role_has_permissions.permission_id')
                 ->all();
-            return View('roles.edit', compact('role', 'permission', 'rolePermissions'));
+            return view('backend.roles.edit', compact('role', 'permission', 'rolePermissions'));
         } else {
             return redirect()->back()->with('error', 'Permission denied.');
         }

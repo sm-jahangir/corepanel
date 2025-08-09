@@ -16,7 +16,7 @@ class ModualController extends Controller
     public function index(ModualsDataTable $table)
     {
         if (Auth::user()->can('manage-module')) {
-            return $table->render('moduals.index');
+            return $table->render('backend.moduals.index');
         } else {
             return redirect()->back()->with('error', 'Permission denied.');
         }
@@ -28,7 +28,7 @@ class ModualController extends Controller
         if (Auth::user()->can('create-module')) {
 
             $modual = Modual::get();
-            return view('moduals.create', compact('modual'));
+            return view('backend.moduals.create', compact('modual'));
         } else {
             return redirect()->back()->with('error', 'Permission denied.');
         }
@@ -79,7 +79,7 @@ class ModualController extends Controller
         if (Auth::user()->can('edit-module')) {
 
             $modual = Modual::find($id);
-            return view('moduals.edit', compact('modual'));
+            return view('backend.moduals.edit', compact('modual'));
         } else {
             return redirect()->back()->with('error', 'Permission denied.');
         }

@@ -25,7 +25,7 @@ class UsersDataTable extends DataTable
                 return (count($user->roles))?$user->roles->first()->name:'-';
             })
             ->addColumn('action', function (User $user) {
-                return view('users.action', compact('user'));
+                return view('backend.users.action', compact('user'));
             });
     }
 

@@ -25,7 +25,7 @@ class LanguageController extends Controller
         if (Auth::user()->can('manage-langauge')) {
 
             $languages = UtilityFacades::languages();
-            return view('lang.table', compact('languages'));
+            return view('backend.lang.table', compact('languages'));
         } else {
             return redirect()->back()->with('error', 'Permission denied.');
         }
@@ -58,7 +58,7 @@ class LanguageController extends Controller
                 }
             }
 
-            return view('lang.index', compact('languages', 'currantLang', 'arrLabel', 'arrMessage'));
+            return view('backend.lang.index', compact('languages', 'currantLang', 'arrLabel', 'arrMessage'));
         } else {
             return redirect()->back()->with('error', 'Permission denied.');
         }
@@ -120,7 +120,7 @@ class LanguageController extends Controller
     public function createLanguage()
     {
         if (Auth::user()->can('create-langauge')) {
-            return view('lang.create');
+            return view('backend.lang.create');
         } else {
             return redirect()->back()->with('error', 'Permission denied.');
         }

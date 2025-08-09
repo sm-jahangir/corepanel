@@ -21,7 +21,7 @@ class ModualsDataTable extends DataTable
                 return  UtilityFacades::dateFormat($modual->created_at);
             })
             ->addColumn('action', function (Modual $modual) {
-                return view('moduals.action', compact('modual'));
+                return view('backend.moduals.action', compact('modual'));
             });
     }
 

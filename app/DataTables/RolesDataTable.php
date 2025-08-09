@@ -22,7 +22,7 @@ class RolesDataTable extends DataTable
                 return  UtilityFacades::dateFormat($role->created_at);
             })
             ->addColumn('action', function (role $role) {
-                return view('roles.action', compact('role'));
+                return view('backend.roles.action', compact('role'));
             });
     }
 

@@ -17,7 +17,7 @@ class PermissionsDataTable extends DataTable
         return datatables()
             ->eloquent($query)
             ->addColumn('action', function (Permission $permission) {
-                return view('permission.action', compact('permission'));
+                return view('backend.permission.action', compact('permission'));
             });
     }
 

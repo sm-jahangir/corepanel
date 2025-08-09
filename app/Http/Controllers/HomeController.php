@@ -27,7 +27,7 @@ class HomeController extends Controller
         $role = Role::count();
         $languages = count(UtilityFacades::languages());
 
-        return view('dashboard.homepage', compact('user', 'modual', 'role', 'languages'));
+        return view('backend.dashboard.homepage', compact('user', 'modual', 'role', 'languages'));
     }
 
     public function chart(Request $request)

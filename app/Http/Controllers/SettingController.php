@@ -16,13 +16,13 @@ class SettingController extends Controller
     public function index()
     {
 
-        return view('settings.setting');
+        return view('backend.settings.setting');
     }
 
     public function getmail()
     {
         $timezones = config('timezones');
-        return view('settings.emailset', compact('timezones'));
+        return view('backend.settings.emailset', compact('timezones'));
     }
 
     public function saveEmailSettings(Request $request)
@@ -45,7 +45,7 @@ class SettingController extends Controller
     {
         $settings = UtilityFacades::settings();
         $timezones = config('timezones');
-        return view('settings.datetime', compact('settings', 'timezones'));
+        return view('backend.settings.datetime', compact('settings', 'timezones'));
     }
 
     public function saveSystemSettings(Request $request)
@@ -84,7 +84,7 @@ class SettingController extends Controller
     public function getlogo()
     {
         $settings = UtilityFacades::settings();
-        return view('settings.logo', compact('settings'));
+        return view('backend.settings.logo', compact('settings'));
     }
 
     public function store(Request $request)
@@ -140,7 +140,7 @@ class SettingController extends Controller
 
     public function testMail()
     {
-        return view('settings.test_mail');
+        return view('backend.settings.test_mail');
     }
 
     public function testSendMail(Request $request)
