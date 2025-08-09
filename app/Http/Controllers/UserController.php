@@ -2,17 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\DataTables\UsersDataTable;
-use App\Facades\UtilityFacades;
-use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
 use App\Models\User;
-use Spatie\Permission\Models\Role;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
-use File;
-use Illuminate\Support\Facades\Auth;
 use Laracasts\Flash\Flash;
+use Illuminate\Http\Request;
+use App\Facades\UtilityFacades;
+use App\DataTables\UsersDataTable;
+use Illuminate\Support\Facades\DB;
+use Spatie\Permission\Models\Role;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
 
 
 class UserController extends Controller
@@ -21,7 +22,7 @@ class UserController extends Controller
 
     public function index(UsersDataTable $table)
     {
-        if (\Auth::user()->can('manage-user')) {
+        if (Auth::user()->can('manage-user')) {
 
         return $table->render('users.index');
     } else {
@@ -32,7 +33,7 @@ class UserController extends Controller
 
     public function create()
     {
-        if (\Auth::user()->can('create-user')) {
+        if (Auth::user()->can('create-user')) {
 
         $roles = Role::pluck('name', 'name')->all();
         return view('users.create', compact('roles'));
@@ -73,7 +74,7 @@ class UserController extends Controller
 
     public function show($id)
     {
-        if (\Auth::user()->can('show-user')) {
+        if (Auth::user()->can('show-user')) {
 
         $user = User::find($id);
         return view('users.show', compact('user'));
@@ -86,7 +87,7 @@ class UserController extends Controller
 
     public function edit($id)
     {
-        if (\Auth::user()->can('edit-user')) {
+        if (Auth::user()->can('edit-user')) {
 
         $user = User::find($id);
         $roles = Role::pluck('name', 'name')->all();
@@ -125,7 +126,7 @@ class UserController extends Controller
     public function destroy($id)
     {
         // return redirect()->back()->with('warning', __('This Action Is Not Allowed Because Of Demo Mode.'));
-        if (\Auth::user()->can('delete-user')) {
+        if (Auth::user()->can('delete-user')) {
 
 
         if($id==1)
@@ -185,11 +186,9 @@ class UserController extends Controller
 
     public function editprofile(Request $request)
     {
-        // dd($request->file('profile'));
-        // return redirect()->back()->with('warning', __('This Action Is Not Allowed Because Of Demo Mode.'));
         $userDetail = Auth::user();
         $user       = User::findOrFail($userDetail['id']);
-        $validator = \Validator::make(
+        $validator = Validator::make(
             $request->all(),
             [
                 'name' => 'required|max:120',

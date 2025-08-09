@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\LoginSecurity;
-use Auth;
-use Hash;
 use Illuminate\Http\Request;
+use App\Models\LoginSecurity;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class LoginSecurityController extends Controller
 {

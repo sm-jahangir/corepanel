@@ -2,14 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Modual;
+use Illuminate\Http\Request;
+use App\DataTables\RolesDataTable;
+use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Role;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\View;
 use Spatie\Permission\Models\Permission;
-use App\DataTables\RolesDataTable;
-use App\Models\Modual;
-use Illuminate\Support\Facades\DB;
 
 class RoleController extends Controller
 {
@@ -24,7 +25,7 @@ class RoleController extends Controller
 
     public function index(RolesDataTable $dataTable)
     {
-        if (\Auth::user()->can('manage-role')) {
+        if (Auth::user()->can('manage-role')) {
             return $dataTable->render('roles.index');
         } else {
             return redirect()->back()->with('error', 'Permission denied.');
@@ -34,7 +35,7 @@ class RoleController extends Controller
 
     public function create()
     {
-        if (\Auth::user()->can('create-role')) {
+        if (Auth::user()->can('create-role')) {
 
             $permission = Permission::get();
             return view('roles.create', compact('permission'));
@@ -62,7 +63,7 @@ class RoleController extends Controller
 
     public function show($id)
     {
-        if (\Auth::user()->can('show-role')) {
+        if (Auth::user()->can('show-role')) {
 
             $role = Role::find($id);
             $permissions = $role->permissions->pluck('name', 'id')->toArray();
@@ -81,7 +82,7 @@ class RoleController extends Controller
 
     public function edit($id)
     {
-        if (\Auth::user()->can('edit-role')) {
+        if (Auth::user()->can('edit-role')) {
 
             $role = Role::find($id);
             $permission = Permission::get();
@@ -116,7 +117,7 @@ class RoleController extends Controller
     public function destroy($id)
     {
         // return redirect()->back()->with('warning', __('This Action Is Not Allowed Because Of Demo Mode.'));
-        if (\Auth::user()->can('edit-role')) {
+        if (Auth::user()->can('edit-role')) {
 
             $role = Role::find($id);
             if ($id == 1) {
@@ -125,7 +126,7 @@ class RoleController extends Controller
             } else {
 
                 $role->delete();
-                return redirect()->route('app.users.index')->with('success', __('Role delete successfully.'));
+                return redirect()->route('app.roles.index')->with('success', __('Role delete successfully.'));
             }
         }
     }

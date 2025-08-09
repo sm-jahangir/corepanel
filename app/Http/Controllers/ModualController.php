@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\DataTables\ModualsDataTable;
 use App\Models\Modual;
-use Spatie\Permission\Models\Permission;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\DataTables\ModualsDataTable;
+use Illuminate\Support\Facades\Auth;
+use Spatie\Permission\Models\Permission;
 
 class ModualController extends Controller
 {
@@ -14,7 +15,7 @@ class ModualController extends Controller
 
     public function index(ModualsDataTable $table)
     {
-        if (\Auth::user()->can('manage-module')) {
+        if (Auth::user()->can('manage-module')) {
             return $table->render('moduals.index');
         } else {
             return redirect()->back()->with('error', 'Permission denied.');
@@ -24,7 +25,7 @@ class ModualController extends Controller
 
     public function create()
     {
-        if (\Auth::user()->can('create-module')) {
+        if (Auth::user()->can('create-module')) {
 
             $modual = Modual::get();
             return view('moduals.create', compact('modual'));
@@ -37,7 +38,7 @@ class ModualController extends Controller
     public function store(Request $request)
     {
         // return redirect()->back()->with('warning', __('This Action Is Not Allowed Because Of Demo Mode.'));
-        if (\Auth::user()->can('create-module')) {
+        if (Auth::user()->can('create-module')) {
 
             $modual = new Modual();
             $modual->name = $request->name;
@@ -59,7 +60,7 @@ class ModualController extends Controller
                 }
             }
             permission::insert($data);
-            return redirect()->route('modules.index')
+            return redirect()->route('app.modules.index')
                 ->with('success', __('modual updated successfully'));
         } else {
             return redirect()->back()->with('error', 'Permission denied.');
@@ -75,7 +76,7 @@ class ModualController extends Controller
     public function edit($id)
     {
 
-        if (\Auth::user()->can('edit-module')) {
+        if (Auth::user()->can('edit-module')) {
 
             $modual = Modual::find($id);
             return view('moduals.edit', compact('modual'));
@@ -120,17 +121,17 @@ class ModualController extends Controller
             $update_permission->save();
         }
         $modules->save();
-        return redirect()->route('modules.index')->with('success', 'Module Updated Successfully.');
+        return redirect()->route('app.modules.index')->with('success', 'Module Updated Successfully.');
     }
 
 
     public function destroy($id)
     {
         // return redirect()->back()->with('warning', __('This Action Is Not Allowed Because Of Demo Mode.'));
-        if (\Auth::user()->can('delete-module')) {
+        if (Auth::user()->can('delete-module')) {
 
             Modual::where('id', $id)->firstorfail()->delete();
-            return redirect()->route('modules.index')->with('success', __('Modual deleted Successfully.'));
+            return redirect()->route('app.modules.index')->with('success', __('Modual deleted Successfully.'));
         } else {
             return redirect()->back()->with('error', 'Permission denied.');
         }

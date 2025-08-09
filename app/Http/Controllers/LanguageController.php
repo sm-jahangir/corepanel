@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Facades\UtilityFacades;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Http\Request;
 
@@ -22,7 +22,7 @@ class LanguageController extends Controller
 
     public function index()
     {
-        if (\Auth::user()->can('manage-langauge')) {
+        if (Auth::user()->can('manage-langauge')) {
 
             $languages = UtilityFacades::languages();
             return view('lang.table', compact('languages'));
@@ -33,7 +33,7 @@ class LanguageController extends Controller
 
     public function manageLanguage($currantLang)
     {
-        if (\Auth::user()->can('manage-langauge')) {
+        if (Auth::user()->can('manage-langauge')) {
             $languages = UtilityFacades::languages();
 
             $dir = base_path() . '/resources/lang/' . $currantLang;
@@ -67,7 +67,7 @@ class LanguageController extends Controller
     public function storeLanguageData(Request $request, $currantLang)
     {
         // return redirect()->back()->with('warning', __('This Action Is Not Allowed Because Of Demo Mode.'));
-        if (\Auth::user()->can('manage-langauge')) {
+        if (Auth::user()->can('manage-langauge')) {
             $Filesystem = new Filesystem();
             $dir        = base_path() . '/resources/lang/';
             if (!is_dir($dir)) {
@@ -119,7 +119,7 @@ class LanguageController extends Controller
 
     public function createLanguage()
     {
-        if (\Auth::user()->can('create-langauge')) {
+        if (Auth::user()->can('create-langauge')) {
             return view('lang.create');
         } else {
             return redirect()->back()->with('error', 'Permission denied.');
@@ -141,7 +141,7 @@ class LanguageController extends Controller
         $dir      = $dir . '' . $langCode;
 
         $jsonFile = $dir . ".json";
-        \File::copy($langDir . 'en.json', $jsonFile);
+        \Illuminate\Support\Facades\File::copy($langDir . 'en.json', $jsonFile);
 
         if (!is_dir($dir)) {
             mkdir($dir);
@@ -149,7 +149,7 @@ class LanguageController extends Controller
         }
         $Filesystem->copyDirectory($langDir . "en", $dir . "/");
 
-        return redirect()->route('index')->with('success', __('Language successfully created.'));
+        return redirect()->route('app.language.index')->with('success', __('Language successfully created.'));
     }
 
     public function destroyLang($lang)
@@ -157,9 +157,9 @@ class LanguageController extends Controller
         // return redirect()->back()->with('warning', __('This Action Is Not Allowed Because Of Demo Mode.'));
 
         if (env('DEMO_MODE')) {
-            // return redirect()->route('index')->with('warning', __('This Action Is Not Allowed Because Of Demo Mode.'));
+            // return redirect()->route('app.language.index')->with('warning', __('This Action Is Not Allowed Because Of Demo Mode.'));
         }
-        if (\Auth::user()->can('delete-langauge')) {
+        if (Auth::user()->can('delete-langauge')) {
             $default_lang = env('default_language') ?? 'en';
             $langDir      = base_path() . '/resources/lang/';
             if (is_dir($langDir)) {
@@ -168,7 +168,7 @@ class LanguageController extends Controller
                 User::where('lang', 'LIKE', $lang)->update(['lang' => $default_lang]);
             }
 
-            return redirect()->route('index')->with('success', __('Language Deleted Successfully.'));
+            return redirect()->route('app.language.index')->with('success', __('Language Deleted Successfully.'));
         } else {
             return redirect()->back()->with('error', 'Permission denied.');
         }

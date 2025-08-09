@@ -27,7 +27,6 @@ class SettingController extends Controller
 
     public function saveEmailSettings(Request $request)
     {
-        // return redirect()->back()->with('warning', __('This Action Is Not Allowed Because Of Demo Mode.'));
         $arrEnv = [
             'MAIL_DRIVER' => $request->mail_driver,
             'MAIL_HOST' => $request->mail_host,
@@ -51,7 +50,6 @@ class SettingController extends Controller
 
     public function saveSystemSettings(Request $request)
     {
-        // dd($request->all());
         $settings = UtilityFacades::settings();
         $arrEnv = [
             'TIMEZONE' => $request->timezone,
@@ -149,7 +147,7 @@ class SettingController extends Controller
     {
         // return redirect()->back()->with('warning', __('This Action Is Not Allowed Because Of Demo Mode.'));
 
-        $validator = \Validator::make($request->all(), ['email' => 'required|email']);
+        $validator = \Illuminate\Support\Facades\Validator::make($request->all(), ['email' => 'required|email']);
         if ($validator->fails()) {
             $messages = $validator->getMessageBag();
             return redirect()->back()->with('error', $messages->first());

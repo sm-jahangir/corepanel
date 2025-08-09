@@ -24,8 +24,10 @@ use Illuminate\Support\Facades\Route;
 */
 
 Auth::routes();
-
-
+//redirect to dashboard
+Route::get('/', function () {
+    return redirect()->route('app.dashboard');
+});
 
 Route::get('generator_builder', '\InfyOm\GeneratorBuilder\Controllers\GeneratorBuilderController@builder')->name('io_generator_builder');
 Route::get('field_template', '\InfyOm\GeneratorBuilder\Controllers\GeneratorBuilderController@fieldTemplate')->name('io_field_template');
