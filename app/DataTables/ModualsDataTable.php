@@ -122,7 +122,7 @@ class ModualsDataTable extends DataTable
 
 
 
-    protected function filename()
+    protected function filename(): string
     {
         return 'Moduals_' . date('YmdHis');
     }

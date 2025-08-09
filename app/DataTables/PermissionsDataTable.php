@@ -115,7 +115,7 @@ class PermissionsDataTable extends DataTable
     }
 
 
-    protected function filename()
+    protected function filename(): string
     {
         return 'Permissions_' . date('YmdHis');
     }
